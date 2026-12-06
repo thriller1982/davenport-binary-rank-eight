@@ -1,0 +1,11 @@
+Python 3.14.5, seed 20261206; single process, no third-party packages
+PASS Fourier/pairs: 138 complete local functions, 40 sampled, 2 witnesses, 1424 restrictions
+PASS negative controls: 1946 opposite-pair cancellations observed; extra zero detected
+PASS integer obstruction: 6435 local direction sets, 15 subspaces, 128 sign patterns, 64 orthogonality samples
+PASS local 27-point attack: all 4060 triple deletions of the two-block witness create extra zeros
+PASS 27-point boundary arithmetic: the uniform-sign moment constraints are feasible as counts
+PASS Lean witness cross-check: all 128 systematic selections agree with the multiplication graph
+PASS Davenport transfer: 1408 certified kernel words over 10 ranks/witnesses; 64 small sequence tests
+PASS all checks; wall 0.247 s; traced Python heap peak 37.9 KiB
+The 27-point support is undecided. No global support or sequence search was performed.
+check.py SHA-256 563aa621288514a927568e44ba3d44c2d630c3ad40246288375f1b5f01f33742

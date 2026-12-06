@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\input{paper-common.tex}
+\hypersetup{pdftitle={Eight-dimensional Fourier support and six exact Davenport values}}
+\title{Eight-dimensional Fourier support and\\six exact Davenport values}
+\author{thriller1982}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+
+\textbf{Abstract.} Let $\nu(d)$ be the minimum Walsh--Fourier support size of an $\F_3$-valued function on $\F_2^d$ that vanishes exactly at the origin. We exclude support size 24 in dimension eight and prove $\nu(8)\ge27$. This gives $\D(C_3\vx C_2^r)=r+8$ for $12\le r\le17$. The cases $r=15,16,17$ give $23,24,25$. The proof uses signed pair counts, integer moments, and character orthogonality. Both the support bound and the exact Davenport formula are verified in Lean 4.14.0.
+
+\section{Signed pairs and two odd-dimensional bounds}
+
+Write $V_d=\F_2^d$ and $\chi_u(x)=(-1)^{u\cdot x}$. Fourier coefficients are normalized by $2^{-d}$ in $\F_3$, and support includes the zero frequency when its coefficient is nonzero. Let $f$ vanish exactly at the origin. Write $f=\sum_{u\in S}a_u\chi_u$ with $a_u\in\{1,-1\}$ representing its nonzero coefficients. Put $n=|S|$, and let $P,Q$ count the two signs. For $h\ne0$, let $m_h$ count unordered pairs from $S$ that sum to $h$, and let $o_h$ count the opposite-sign pairs among them. From $f^2=1-\ind_{\{0\}}$ and $f(0)=0$ we obtain Liu's signed pair constraints \cite{liu}
+\begin{equation}
+ n\equiv1-(-1)^d,\qquad P-Q\equiv0,\qquad
+ m_h-2o_h\equiv(-1)^d\pmod3.\label{eq:pairs}
+\end{equation}
+In the last identity both orders of each pair contribute the same product. The equations imply $m_h\ge1$ for every $h\ne0$, and $\sum_{h\ne0}m_h=\binom n2$ and $\sum_{h\ne0}o_h=PQ$.
+
+If $d$ is odd, a direction represented once must use an opposite-sign pair. Counting a baseline of two pairs per direction and allowing a discount of at most $PQ$ gives
+\[
+ 2(2^d-1)\le\binom n2+PQ\le\binom n2+\lfloor n^2/4\rfloor.
+\]
+For $d=7$, any $n<20$ would have $n\le17$, giving at most $208<254$. For $d=9$, any $n<38$ would have $n\le35$, giving at most $901<1022$. Thus $\nu(7)\ge20$ and $\nu(9)\ge38$.
+
+\newpage
+\section{Excluding a 24-point support}
+
+\textbf{Theorem 1.} In dimension eight the full support has size at least 27.
+
+\textit{Proof.} Equation \eqref{eq:pairs} gives $3\mid n$ and $\binom n2\ge255$. A counterexample must have $n=24$. There are precisely $276-255=21$ pairs above the baseline of one per direction. A singleton direction has $o_h=0$. Otherwise $o_h\le m_h\le2(m_h-1)$, so $PQ\le42$. The congruence on $P-Q$ forces both sign counts to be multiples of three. If both were positive, $PQ\ge3\cdot21=63$. After a global change of sign, all coefficients are $+1$.
+
+Fix $h\ne0$. On $h^\perp$ the characters are indexed by $V_8/\langle h\rangle$. A pair in a full frequency coset merges to the nonzero coefficient 2 in $\F_3$. Thus the restricted support has size $24-m_h$. The restriction still has just one zero, so the seven-dimensional lower bound gives $m_h\le4$. Together with $m_h\equiv1\pmod3$ this gives $m_h\in\{1,4\}$. Exactly seven directions have multiplicity four. Denote their set by $H$.
+
+Now use integer character sums $W(x)=\sum_{u\in S}\chi_u(x)$ and $L(x)=\sum_{h\in H}\chi_h(x)$. For $x\ne0$, character orthogonality and the pair multiplicities give
+\[
+ W(x)^2=24+2\!\sum_{h\ne0}m_h\chi_h(x)=22+6L(x).
+\]
+The odd integers in $[-7,7]$ that yield a nonnegative square on the right are $7,-1,-3$. Also $L(0)=7$. Orthogonality gives $\sum_x L(x)=0$ and $\sum_x L(x)^2=256\cdot7$, since $H$ consists of seven distinct nonzero frequencies. Therefore
+\[
+ \sum_x \bigl(L(x)^2-6L(x)-7\bigr)=0.
+\]
+On the three allowed values the summand is nonnegative, and it is positive at $-3$. Hence $L$ takes only $7,-1$. The set $K=\{x:L(x)=7\}$ contains zero and has size 32 by the first moment.
+
+Choose $x$ outside $K$, $y$ outside $K\cup(x+K)$, and $z$ outside $K\cup(x+K)\cup(y+K)\cup(x+y+K)$. These choices are possible because four such translates cover at most 128 points. Thus all seven nonzero subset sums of $x,y,z$ lie outside $K$, and at each of them $W^2=16$ and $W\equiv4\pmod8$. The sum of $W$ at the eight subset sums, including the empty sum, is consequently $24+7\cdot4\equiv4\pmod8$. Yet the contribution of each $u\in S$ to that sum is
+\[
+ (1+\chi_u(x))(1+\chi_u(y))(1+\chi_u(z)),
+\]
+which is a multiple of eight. This contradiction proves the theorem. \hfill$\square$
+
+\newpage
+\section{Exact Davenport values}
+
+For a finite abelian group $G$, $\D(G)$ is the least length forcing a nonempty zero-sum subsequence in every sequence. Selections are by position, so repetitions in the sequence are permitted.
+
+\textbf{Theorem 2.} If $12\le r\le17$, then $\D(C_3\vx C_2^r)=r+8$.
+
+\textit{Upper bound.} Suppose a sequence $((h_i,v_i))_{i=1}^{N}$ with $N=r+8$ has no nonempty zero-sum subsequence. The binary map $s\mapsto\sum_i s_i v_i$ has a kernel of dimension at least eight. Choose any eight-dimensional subspace of the kernel and write its selector coordinates as linear forms $\ell_i(x)\in\{0,1\}$. The function $F(x)=\sum_i h_i\ell_i(x)$ in $\F_3$ vanishes exactly at zero. Each coordinate has a Fourier expansion $\ell_i=(1-\chi_{\ell_i})/2$, so $F$ has at most $N+1\le26$ Fourier coefficients. This contradicts Theorem~1. The transfer is the special case of Liu's exact correspondence \cite[Section 4]{liu}.
+
+\textit{Lower bound.} Use the known seven-dimensional multiplication-graph witness \cite{seven}. Put $E=\F_4$ and let $\operatorname{Tr}\colon E\to\F_2$ be the field trace. On $E^3\vx\F_2$ define
+\[
+ g(a,b,c,\epsilon)=-\!\sum_{u,v\in E}(-1)^{\operatorname{Tr}(au+bv+cuv)}
+       +(-1)^\epsilon\sum_{w\in E}(-1)^{\operatorname{Tr}(cw)}
+       \quad\text{in }\F_3.
+\]
+For $c\ne0$, summing over $v$ leaves exactly $u=b/c$, so the first sum is $\pm4$ and the second is zero. For $c=0$ the expression reduces to $-\ind_{a=b=0}+(-1)^\epsilon$. The trace pairing is nondegenerate. The two supports are the 16 frequencies $(u,v,uv,0)$ and the four frequencies $(0,0,w,1)$. They are disjoint, and the zero frequency is present.
+
+Let $T$ map the domain to the vector of the 19 nonconstant binary linear forms. It is injective, since $T(x)=0$ forces $g(x)=g(0)=0$. Write $g(x)=\sum_{u\ne0}(-2a_u)(u\cdot x)$ over its support, using $g(0)=0$. In $C_3\vx(\F_2^{19}/\operatorname{im}T)$ take the 19 terms $(-2a_u,[e_u])$, where $e_u$ is the coordinate basis vector. A nontrivial selector with zero quotient component has the form $T(x)$ for a nonzero $x$, so its $C_3$-sum equals $g(x)\ne0$. The quotient dimension is $19-7=12$. Adding $r-12$ independent binary terms in new coordinates gives a zero-sum-free sequence of length $r+7$. \hfill$\square$
+
+The known seven-dimensional witness and Liu's bare eight-dimensional pair bound already give the values for $r=12,13,14$. The new exclusion gives the following three values.
+\[
+\begin{array}{c|rrr}
+r &15&16&17\\ \hline
+\D(C_3\vx C_2^r)&23&24&25
+\end{array}
+\]
+
+\newpage
+\section{The remaining boundary and reproducibility}
+
+The function $(1-\ind_{\{0\}}(x))+(1-\ind_{\{0\}}(y))$ on $\F_2^4\vx\F_2^4$ has a single zero and 30 frequencies. Indeed each block has 15 nonconstant frequencies and a zero constant coefficient in $\F_3$. Hence $\nu(8)\in\{27,30\}$. For $18\le r\le20$, the nine-dimensional lower bound gives $\D(C_3\vx C_2^r)\le r+9$, and the seven-dimensional witness gives at least $r+8$. If $\nu(8)=27$, translating a Fourier support so that it contains zero and applying the quotient construction above gives $\D=r+9$ throughout this range. If $\nu(8)=30$, the upper-bound argument with eight dimensions gives $\D=r+8$ throughout it.
+
+\textbf{The 27-point attempt.} Even in the all-positive subcase, the first useful moment constraints do not force a contradiction. Seven-dimensional restriction would allow $m_h\in\{1,4,7\}$. If $b$ directions have multiplicity seven, then $32-2b$ have multiplicity four and $223+b$ have multiplicity one. For nonzero $x$, $W(x)^2=25+6\sum_{h\ne0}\frac{m_h-1}{3}\chi_h(x)\le217$, since the nonnegative weights sum to 32. The character sum is odd and nonzero modulo three, so $|W(x)|\in\{1,5,7,11,13\}$. Parseval and the convolution identity require
+\[
+ \sum_{x\ne0} W(x)^2=6183,\qquad
+ \sum_{x\ne0} W(x)^4=407823+18432b.
+\]
+For $b=0$, the multiplicities $(144,17,80,14,0)$ at the five allowed magnitudes meet both equations and sum to 255. This is feasible moment data. Existence of a Fourier spectrum with these data remains unproved. The mixed-sign case remains open in this work, as do exact values in dimensions nine and ten.
+
+\textbf{Formal verification.} The modules use only Lean's \texttt{Init}. \texttt{fourier\_eight\_lower} proves the eight-dimensional statement for arbitrary input functions. \texttt{davenport\_exact} states minimality of the zero-sum threshold for every $r$ in the stated interval. The formal witness uses seven free selector bits, with the remaining twelve determined by binary parity checks. The Lean kernel checks the resulting 128 values and the padding argument. The proof of the upper bound uses an additive injection obtained by eliminating one binary coordinate at a time. \texttt{Audit.lean} reports the dependence on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The independent Python checks are supplementary to the proof.
+
+\begin{thebibliography}{9}
+\bibitem{liu} Chao Liu. \textit{Davenport constants with growing binary rank}. arXiv:2610.38447v1, 2026. \href{https://arxiv.org/abs/2610.38447}{arXiv record}.
+\bibitem{seven} trureturing. \textit{Liu's dimension-seven extremal support}. \href{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Fourier/LiuDimensionSeven.html}{Public proof description}.
+\end{thebibliography}
+\vfill
+\small This paper is licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The companion code is licensed under MIT.
+\end{document}

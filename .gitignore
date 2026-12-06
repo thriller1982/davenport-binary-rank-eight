@@ -1,0 +1,25 @@
+# Lean and release working files
+/.lean-build/
+/.release/
+*.olean
+*.ilean
+/verify.log
+
+# LaTeX output and page renderings
+/.paper-build/
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+/paper-en-*.png
+/paper-zh-*.png
+
+# Scratch directories and interpreter caches
+/.tmp/
+/tmp/
+/.cache/
+__pycache__/
+*.py[cod]
+*.tmp
+*.bak

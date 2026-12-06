@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\input{paper-common.tex}
+\usepackage{xeCJK}
+\setCJKmainfont[AutoFakeBold=2]{SimSun}
+\setCJKmonofont{SimSun}
+\hypersetup{pdftitle={八维单零点傅里叶支撑与六个 Davenport 常数精确值}}
+\title{八维单零点傅里叶支撑与\\六个 Davenport 常数精确值}
+\author{thriller1982}
+\date{2026 年 12 月 6 日}
+\begin{document}
+\maketitle
+
+\textbf{摘要。} 令 $\nu(d)$ 表示在 $\F_2^d$ 上只在原点取零的 $\F_3$ 值函数的最小 Walsh--傅里叶支撑大小。本文排除八维的 24 点支撑，证明 $\nu(8)\ge27$，从而对 $12\le r\le17$ 得到 $\D(C_3\vx C_2^r)=r+8$。其中 $r=15,16,17$ 对应的精确值分别为 $23,24,25$。证明使用带符号点对计数、整数矩与字符正交性。八维下界及 Davenport 常数精确公式均通过 Lean 4.14.0 核验。
+
+\section{带符号点对与两个奇数维下界}
+
+记 $V_d=\F_2^d$，$\chi_u(x)=(-1)^{u\cdot x}$。傅里叶系数在 $\F_3$ 中用 $2^{-d}$ 归一化。零频率的系数非零时纳入支撑。设 $f$ 只在原点取零，写成 $f=\sum_{u\in S}a_u\chi_u$，其中 $a_u\in\{1,-1\}$ 代表非零系数。设 $n=|S|$，令 $P,Q$ 分别为两种符号的个数。对每个 $h\ne0$，令 $m_h$ 为和为 $h$ 的无序支撑点对数，$o_h$ 为这些点对中的异号对数。由 $f^2=1-\ind_{\{0\}}$ 和 $f(0)=0$ 得到 Liu 的带符号计数约束 \cite{liu}：
+\begin{equation}
+ n\equiv1-(-1)^d,\qquad P-Q\equiv0,\qquad
+ m_h-2o_h\equiv(-1)^d\pmod3.\label{eq:pairs}
+\end{equation}
+最后一式中，每个无序对的两个顺序贡献相同。于是每个 $h\ne0$ 均有 $m_h\ge1$，且 $\sum_{h\ne0}m_h=\binom n2$、$\sum_{h\ne0}o_h=PQ$。
+
+当 $d$ 为奇数时，只由一个点对表示的方向必须由异号对表示。因此可以从每方向两对的基线中扣除至多 $PQ$ 对，得到
+\[
+ 2(2^d-1)\le\binom n2+PQ\le\binom n2+\lfloor n^2/4\rfloor.
+\]
+当 $d=7$ 且 $n<20$ 时，必有 $n\le17$，右侧至多为 $208<254$。当 $d=9$ 且 $n<38$ 时，必有 $n\le35$，右侧至多为 $901<1022$。故 $\nu(7)\ge20$、$\nu(9)\ge38$。
+
+\newpage
+\section{排除八维的 24 点支撑}
+
+\textbf{定理 1。} 八维单零点函数的傅里叶支撑至少有 27 点。
+
+\textbf{证明。} 由式 \eqref{eq:pairs}，$3\mid n$，且 $\binom n2\ge255$。因此反例只可能有 $n=24$。此时每个方向至少有一对，超出这一基线的点对恰有 $276-255=21$ 对。若 $m_h=1$，则 $o_h=0$。其余方向满足 $o_h\le m_h\le 2(m_h-1)$，故 $PQ\le42$。另一方面，$P-Q\equiv0\pmod3$ 要求两种符号的计数都是 3 的倍数。若两者均正，有 $PQ\ge3\cdot21=63$。适当整体变号后，所有系数均为 $+1$。
+
+任取 $h\ne0$，限制到 $h^\perp$。新字符由商空间 $V_8/\langle h\rangle$ 索引。每个满的频率陪集恰合并一对，得到 $\F_3$ 中的非零系数 2。故限制后的支撑恰有 $24-m_h$ 点。唯一零点条件保留，因此七维下界给出 $m_h\le4$。结合 $m_h\equiv1\pmod3$，得到 $m_h\in\{1,4\}$。具有四对的方向恰有七个，记其集合为 $H$。
+
+在整数中定义字符和 $W(x)=\sum_{u\in S}\chi_u(x)$ 与 $L(x)=\sum_{h\in H}\chi_h(x)$。对 $x\ne0$，由字符正交性与点对重数，
+\[
+ W(x)^2=24+2\!\sum_{h\ne0}m_h\chi_h(x)=22+6L(x).
+\]
+在 $[-7,7]$ 的奇数中，只有 $L(x)=7,-1,-3$ 能令右侧为非负平方。原点也满足 $L(0)=7$。因为 $H$ 由七个不同的非零频率组成，字符正交性给出 $\sum_x L(x)=0$、$\sum_x L(x)^2=256\cdot7$。于是
+\[
+ \sum_x \bigl(L(x)^2-6L(x)-7\bigr)=0.
+\]
+允许的三个值上，被加项均非负，且在 $-3$ 处严格为正。故 $L$ 只取 $7,-1$。设 $K=\{x:L(x)=7\}$，则 $0\in K$，且一阶矩给出 $|K|=32$。
+
+先取 $x\notin K$，再取 $y\notin K\cup(x+K)$，最后取 $z\notin K\cup(x+K)\cup(y+K)\cup(x+y+K)$。四个平移最多覆盖 128 点，所以三步都可行。这三个向量的七个非空选择的和都在 $K$ 外，于是这些点均有 $W^2=16$、$W\equiv4\pmod8$。把八个选择对应的 $W$ 值相加，包含空选择在内的和模 8 等于 $24+7\cdot4\equiv4$。但每个 $u\in S$ 对该和的贡献为
+\[
+ (1+\chi_u(x))(1+\chi_u(y))(1+\chi_u(z)),
+\]
+必能被 8 整除，矛盾。\hfill$\square$
+
+\newpage
+\section{Davenport 常数的精确公式}
+
+有限阿贝尔群 $G$ 的 $\D(G)$ 是保证任意该长度的序列都有非空零和子序列的最小长度。按位置选取子序列，因此允许原序列中出现重复项。
+
+\textbf{定理 2。} 对 $12\le r\le17$，有 $\D(C_3\vx C_2^r)=r+8$。
+
+\textbf{上界。} 设 $N=r+8$，长度 $N$ 的序列 $((h_i,v_i))$ 无非空零和子序列。二元映射 $s\mapsto\sum_i s_i v_i$ 的核至少有八维。取核内任意八维子空间，把选择向量的各坐标写成二元线性形式 $\ell_i(x)\in\{0,1\}$。函数 $F(x)=\sum_i h_i\ell_i(x)$ 在 $\F_3$ 中仅在原点为零。因为 $\ell_i=(1-\chi_{\ell_i})/2$，其傅里叶支撑至多有 $N+1\le26$ 点，违反定理 1。这是 Liu 精确转移的一个特例 \cite[第 4 节]{liu}。
+
+\textbf{下界。} 采用已公开的七维乘法图见证 \cite{seven}。取 $E=\F_4$，$\operatorname{Tr}\colon E\to\F_2$ 为域迹。在 $E^3\vx\F_2$ 上定义
+\[
+ g(a,b,c,\epsilon)=-\!\sum_{u,v\in E}(-1)^{\operatorname{Tr}(au+bv+cuv)}
+       +(-1)^\epsilon\sum_{w\in E}(-1)^{\operatorname{Tr}(cw)}
+       \quad\text{，取值于 }\F_3.
+\]
+当 $c\ne0$，对 $v$ 求和只留下 $u=b/c$，第一项为 $\pm4$，第二项为零。当 $c=0$，上式化为 $-\ind_{a=b=0}+(-1)^\epsilon$。迹配对非退化，两个和的频率分别为 16 个 $(u,v,uv,0)$ 与 4 个 $(0,0,w,1)$。两组不交，且零频率存在。
+
+令 $T$ 为 19 个非恒定频率的二元评价映射。若 $T(x)=0$，则 $g(x)=g(0)=0$，故 $T$ 单射。利用 $g(0)=0$，可在支撑上把 $g$ 写为 $\sum_{u\ne0}(-2a_u)(u\cdot x)$。在群 $C_3\vx(\F_2^{19}/\operatorname{im}T)$ 中取 19 项 $(-2a_u,[e_u])$，其中 $e_u$ 是对应坐标的基向量。若一个非空选择的商空间和为零，选择向量必为某个非零 $x$ 的 $T(x)$，这时三元和为 $g(x)\ne0$。商空间的维数为 $19-7=12$。附加 $r-12$ 个新坐标中的独立二元项，得到长度 $r+7$ 的无零和序列。\hfill$\square$
+
+七维见证和 Liu 的八维点对基线已能推出 $r=12,13,14$ 的精确值。本文的排除论证补齐以下三档。
+\[
+\begin{array}{c|rrr}
+r &15&16&17\\ \hline
+\D(C_3\vx C_2^r)&23&24&25
+\end{array}
+\]
+
+\newpage
+\section{未决边界与复核}
+
+在 $\F_2^4\vx\F_2^4$ 上，函数 $(1-\ind_{\{0\}}(x))+(1-\ind_{\{0\}}(y))$ 只有一个零点，每个块有 15 个非恒定频率，常数系数为零。故 $\nu(8)\in\{27,30\}$。对 $18\le r\le20$，九维下界给出 $\D(C_3\vx C_2^r)\le r+9$，七维见证给出 $\D\ge r+8$。若 $\nu(8)=27$，先平移傅里叶支撑使其包含零频率，再用上述商空间构造，三档均取 $r+9$。若 $\nu(8)=30$，使用八维的上界证明，三档均取 $r+8$。
+
+\textbf{27 点档位的尝试。} 即使额外要求所有系数为正，最先得到的矩约束也没有矛盾。七维限制只给出 $m_h\in\{1,4,7\}$。若有 $b$ 个方向的重数为 7，则重数 4 和 1 的方向分别有 $32-2b$ 与 $223+b$ 个。对非零 $x$，因非负权重之和为 32，有 $W(x)^2=25+6\sum_{h\ne0}\frac{m_h-1}{3}\chi_h(x)\le217$。又因 $W(x)$ 为模 3 非零的奇数，故 $|W(x)|\in\{1,5,7,11,13\}$。Parseval 恒等式和卷积恒等式要求
+\[
+ \sum_{x\ne0} W(x)^2=6183,\qquad
+ \sum_{x\ne0} W(x)^4=407823+18432b.
+\]
+当 $b=0$，五个绝对值的重数取 $(144,17,80,14,0)$ 时满足这两个矩等式，且重数和为 255。该数组给出了可行的矩数据，是否对应实际傅里叶支撑仍未证明。本文未决的还有混合符号情形，以及第九维、第十维的精确值。
+
+\textbf{形式化核验。} Lean 模块只依赖 \texttt{Init}。\texttt{fourier\_eight\_lower} 对任意输入函数证明八维下界。\texttt{davenport\_exact} 对区间内每个秩证明零和阈值的最小性。形式化的下界见证使用七个自由选择位，另外十二位由二元校验式确定。Lean 内核检查由此得到的 128 个值及补秩证明。上界通过逐坐标消元构造加法单射。\texttt{Audit.lean} 核验公理依赖为 \texttt{propext}、\texttt{Classical.choice} 与 \texttt{Quot.sound}。Python 脚本独立检查局部引理和见证。
+
+\renewcommand{\refname}{参考文献}
+\begin{thebibliography}{9}
+\bibitem{liu} Chao Liu. \textit{Davenport constants with growing binary rank}. arXiv:2610.38447v1, 2026. \href{https://arxiv.org/abs/2610.38447}{arXiv 记录}。
+\bibitem{seven} trureturing. \textit{Liu's dimension-seven extremal support}. \href{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Fourier/LiuDimensionSeven.html}{公开证明说明}。
+\end{thebibliography}
+\vfill
+\small 本文采用 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} 许可。配套代码采用 MIT 许可。
+\end{document}
