@@ -15,3 +15,7 @@
 ## 引用
 
 引用 v1.0.0 的代码和双语论文，请使用 Zenodo 版本 DOI [10.5281/zenodo.24894136](https://doi.org/10.5281/zenodo.24894136)。
+
+## How to cite
+
+**thriller1982** ([ORCID 0009-0005-9968-512X](https://orcid.org/0009-0005-9968-512X)). Cite the archived version via [DOI 10.5281/zenodo.24894136](https://doi.org/10.5281/zenodo.24894136) or use [CITATION.cff](CITATION.cff).
